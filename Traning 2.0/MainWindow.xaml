@@ -1,0 +1,126 @@
+﻿<Window x:Class="Traning_2._0.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Traning_2._0"
+        mc:Ignorable="d"
+        Title="Система управления тренировками" Height="600" Width="900">
+    <TabControl>
+            <TabItem Header="Спортсмены">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="5">
+                        <Button Content="Добавить" Click="AddAthlete_Click" Margin="5"/>
+                        <Button Content="Удалить" Click="DeleteAthlete_Click" Margin="5"/>
+                        <Button Content="Показать продвинутых" Click="ShowAdvanced_Click" Margin="5"/>
+                        <Button Content="Все спортсмены" Click="ShowAllAthletes_Click" Margin="5"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="AthletesGrid" Grid.Row="1" AutoGenerateColumns="False" 
+                          CanUserAddRows="False" SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Имя" Binding="{Binding FirstName}"/>
+                            <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName}"/>
+                            <DataGridTextColumn Header="Дата рождения" Binding="{Binding DateOfBirth, StringFormat=d}"/>
+                            <DataGridTextColumn Header="Категория" Binding="{Binding Category}"/>
+                            <DataGridTextColumn Header="Уровень" Binding="{Binding SkillLevel}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Тренировки">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="5">
+                        <Button Content="Добавить" Click="AddTraining_Click" Margin="5"/>
+                        <Button Content="Удалить" Click="DeleteTraining_Click" Margin="5"/>
+                        <Button Content="За последнюю неделю" Click="ShowLastWeek_Click" Margin="5"/>
+                        <Button Content="Все тренировки" Click="ShowAllTrainings_Click" Margin="5"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="TrainingsGrid" Grid.Row="1" AutoGenerateColumns="False" 
+                          CanUserAddRows="False" SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Title}"/>
+                            <DataGridTextColumn Header="Дата и время" Binding="{Binding Date, StringFormat=g}"/>
+                            <DataGridTextColumn Header="Длительность (мин)" Binding="{Binding Duration}"/>
+                            <DataGridTextColumn Header="Тип" Binding="{Binding Type}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Регистрация участия">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                <ComboBox x:Name="AthleteComboBox" Grid.Row="0" DisplayMemberPath="FullName" Margin="5" SelectionChanged="AthleteComboBox_SelectionChanged"/>
+                <ComboBox x:Name="TrainingComboBox" Grid.Row="1" DisplayMemberPath="Title" Margin="5"/>
+                <Slider x:Name="GradeSlider" Grid.Row="2" Minimum="1" Maximum="5" TickFrequency="1" 
+                        IsSnapToTickEnabled="True" Margin="5"/>
+                <TextBlock Grid.Row="2" Text="{Binding ElementName=GradeSlider, Path=Value}" 
+                           HorizontalAlignment="Right" Margin="5"/>
+                <TextBox x:Name="CommentTextBox" Grid.Row="3" Margin="5" Height="60" 
+                         TextWrapping="Wrap" AcceptsReturn="True"/>
+                <Button Content="Зарегистрировать участие" Grid.Row="4" Click="RegisterAttendance_Click" Margin="5"/>
+
+                <DataGrid x:Name="AttendanceGrid" Grid.Row="5" AutoGenerateColumns="False" Margin="5">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Спортсмен" Binding="{Binding Athlete.FullName}"/>
+                        <DataGridTextColumn Header="Тренировка" Binding="{Binding Training.Title}"/>
+                        <DataGridTextColumn Header="Дата" Binding="{Binding Training.Date, StringFormat=d}"/>
+                        <DataGridTextColumn Header="Оценка" Binding="{Binding Grade}"/>
+                        <DataGridTextColumn Header="Комментарий" Binding="{Binding Comment}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Профиль спортсмена">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <ComboBox x:Name="ProfileAthleteComboBox" Grid.Row="0" DisplayMemberPath="FullName" 
+                          SelectionChanged="ProfileAthleteComboBox_SelectionChanged" Margin="5"/>
+
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="5">
+                    <TextBlock Text="Средняя оценка: " FontWeight="Bold"/>
+                    <TextBlock x:Name="AverageGradeText" Margin="5,0"/>
+                    <TextBlock Text="Количество посещений: " FontWeight="Bold" Margin="10,0,0,0"/>
+                    <TextBlock x:Name="AttendanceCountText" Margin="5,0"/>
+                </StackPanel>
+
+                <DataGrid x:Name="AthleteTrainingsGrid" Grid.Row="2" AutoGenerateColumns="False" Margin="5">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Тренировка" Binding="{Binding Training.Title}"/>
+                        <DataGridTextColumn Header="Дата" Binding="{Binding Training.Date, StringFormat=d}"/>
+                        <DataGridTextColumn Header="Тип" Binding="{Binding Training.Type}"/>
+                        <DataGridTextColumn Header="Оценка" Binding="{Binding Grade}"/>
+                        <DataGridTextColumn Header="Комментарий" Binding="{Binding Comment}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+    </TabControl>
+</Window>
