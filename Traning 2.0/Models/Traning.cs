@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Traning_2._0.Models;
 
-public partial class Training
+public partial class Traning
 {
     public int Id { get; set; }
 
@@ -13,7 +13,9 @@ public partial class Training
 
     public int Duration { get; set; }
 
-    public string Type { get; set; } = null!;
+    public int TypeId { get; set; }
 
     public virtual ICollection<Attendance> Attendances { get; set; } = new List<Attendance>();
+
+    public virtual Type Type { get; set; } = null!;
 }

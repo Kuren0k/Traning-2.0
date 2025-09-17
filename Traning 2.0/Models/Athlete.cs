@@ -13,9 +13,13 @@ public partial class Athlete
 
     public DateOnly DateOfBirth { get; set; }
 
-    public string Category { get; set; } = null!;
+    public int CategoryId { get; set; }
 
-    public string SkillLevel { get; set; } = null!;
+    public int SkillLevelId { get; set; }
 
     public virtual ICollection<Attendance> Attendances { get; set; } = new List<Attendance>();
+
+    public virtual Category Category { get; set; } = null!;
+
+    public virtual SkillLevel SkillLevel { get; set; } = null!;
 }

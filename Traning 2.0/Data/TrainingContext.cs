@@ -21,11 +21,9 @@ public partial class TrainingContext : DbContext
 
     public virtual DbSet<Attendance> Attendances { get; set; }
 
-    public virtual DbSet<Training> Trainings { get; set; }
-
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseMySql("server=192.168.200.13;user=student;password=student;database=SportsTraningDB", Microsoft.EntityFrameworkCore.ServerVersion.Parse("10.3.39-mariadb"));
+        => optionsBuilder.UseMySql("server=192.168.200.13;database=\"Training 2.0\";user=student;password=student", Microsoft.EntityFrameworkCore.ServerVersion.Parse("10.3.39-mariadb"));
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -37,45 +35,35 @@ public partial class TrainingContext : DbContext
         {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
 
+            entity.HasIndex(e => e.CategoryId, "FK_Athletes_CategoryId");
+
+            entity.HasIndex(e => e.SkillLevelId, "FK_Athletes_SkillLevelId");
+
             entity.Property(e => e.Id).HasColumnType("int(11)");
-            entity.Property(e => e.Category).HasMaxLength(20);
-            entity.Property(e => e.FirstName).HasMaxLength(50);
-            entity.Property(e => e.LastName).HasMaxLength(50);
-            entity.Property(e => e.SkillLevel).HasMaxLength(20);
+            entity.Property(e => e.CategoryId).HasColumnType("int(11)");
+            entity.Property(e => e.FirstName).HasMaxLength(255);
+            entity.Property(e => e.LastName).HasMaxLength(255);
+            entity.Property(e => e.SkillLevelId).HasColumnType("int(11)");
         });
 
         modelBuilder.Entity<Attendance>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PRIMARY");
 
-            entity.HasIndex(e => e.TraningId, "TraningId");
+            entity.HasIndex(e => e.AthleteId, "FK_Attendances_AthleteId");
 
-            entity.HasIndex(e => new { e.AthleteId, e.TraningId }, "UniqueAttendance").IsUnique();
+            entity.HasIndex(e => e.TraningId, "FK_Attendances_TraningId");
 
             entity.Property(e => e.Id).HasColumnType("int(11)");
             entity.Property(e => e.AthleteId).HasColumnType("int(11)");
-            entity.Property(e => e.Comment).HasColumnType("text");
+            entity.Property(e => e.Comment).HasMaxLength(255);
             entity.Property(e => e.Grade).HasColumnType("int(11)");
             entity.Property(e => e.TraningId).HasColumnType("int(11)");
 
             entity.HasOne(d => d.Athlete).WithMany(p => p.Attendances)
                 .HasForeignKey(d => d.AthleteId)
-                .HasConstraintName("Attendances_ibfk_1");
-
-            entity.HasOne(d => d.Traning).WithMany(p => p.Attendances)
-                .HasForeignKey(d => d.TraningId)
-                .HasConstraintName("Attendances_ibfk_2");
-        });
-
-        modelBuilder.Entity<Training>(entity =>
-        {
-            entity.HasKey(e => e.Id).HasName("PRIMARY");
-
-            entity.Property(e => e.Id).HasColumnType("int(11)");
-            entity.Property(e => e.Date).HasColumnType("datetime");
-            entity.Property(e => e.Duration).HasColumnType("int(11)");
-            entity.Property(e => e.Title).HasMaxLength(100);
-            entity.Property(e => e.Type).HasMaxLength(20);
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Attendances_AthleteId");
         });
 
         OnModelCreatingPartial(modelBuilder);

@@ -11,11 +11,11 @@ public partial class Attendance
 
     public int TraningId { get; set; }
 
-    public int? Grade { get; set; }
+    public int Grade { get; set; }
 
-    public string? Comment { get; set; }
+    public string Comment { get; set; } = null!;
 
     public virtual Athlete Athlete { get; set; } = null!;
 
-    public virtual Training Traning { get; set; } = null!;
+    public virtual Traning Traning { get; set; } = null!;
 }

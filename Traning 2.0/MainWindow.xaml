@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:Traning_2._0"
         mc:Ignorable="d"
         Title="Система управления тренировками" Height="600" Width="900">
-    <TabControl>
+    <!--<TabControl>
             <TabItem Header="Спортсмены">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -122,5 +122,5 @@
                 </DataGrid>
             </Grid>
         </TabItem>
-    </TabControl>
+    </TabControl>-->
 </Window>
