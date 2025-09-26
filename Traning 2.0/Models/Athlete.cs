@@ -11,7 +11,7 @@ public partial class Athlete
 
     public string LastName { get; set; } = null!;
 
-    public DateOnly DateOfBirth { get; set; }
+    public DateTime DateOfBirth { get; set; }
 
     public int CategoryId { get; set; }
 

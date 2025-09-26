@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using Pomelo.EntityFrameworkCore.MySql.Scaffolding.Internal;
 using Traning_2._0.Models;
+using Type = Traning_2._0.Models.Type;
 
 namespace Traning_2._0.Data;
 

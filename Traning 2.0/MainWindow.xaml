@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:Traning_2._0"
         mc:Ignorable="d"
         Title="Система управления тренировками" Height="600" Width="900">
-    <!--<TabControl>
+    <TabControl>
             <TabItem Header="Спортсмены">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -17,8 +17,8 @@
                     <StackPanel Orientation="Horizontal" Margin="5">
                         <Button Content="Добавить" Click="AddAthlete_Click" Margin="5"/>
                         <Button Content="Удалить" Click="DeleteAthlete_Click" Margin="5"/>
-                        <Button Content="Показать продвинутых" Click="ShowAdvanced_Click" Margin="5"/>
-                        <Button Content="Все спортсмены" Click="ShowAllAthletes_Click" Margin="5"/>
+                        <!--<Button Content="Показать продвинутых" Click="ShowAdvanced_Click" Margin="5"/>
+                        <Button Content="Все спортсмены" Click="ShowAllAthletes_Click" Margin="5"/>-->
                     </StackPanel>
 
                     <DataGrid x:Name="AthletesGrid" Grid.Row="1" AutoGenerateColumns="False" 
@@ -34,7 +34,7 @@
                 </Grid>
             </TabItem>
 
-            <TabItem Header="Тренировки">
+            <!--<TabItem Header="Тренировки">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -121,6 +121,6 @@
                     </DataGrid.Columns>
                 </DataGrid>
             </Grid>
-        </TabItem>
-    </TabControl>-->
+        </TabItem>-->
+    </TabControl>
 </Window>
